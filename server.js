@@ -20,3 +20,26 @@ const mimeTypes = {
   '.woff2': 'font/woff2',
   '.ttf': 'font/ttf',
 };
+
+const server = http.createServer((req, res) => {
+  let urlPath = req.url === '/' ? '/index.html' : req.url;
+  // Strip query strings
+  urlPath = urlPath.split('?')[0];
+
+  const filePath = path.join(PUBLIC_DIR, urlPath);
+
+  // Security: prevent directory traversal
+  if (!filePath.startsWith(PUBLIC_DIR)) {
+    res.writeHead(403);
+    res.end('Forbidden');
+    return;
+  }
+
+  fs.readFile(filePath, (err, data) => {
+    if (err) {
+      if (err.code === 'ENOENT') {
+        res.writeHead(404, { 'Content-Type': 'text/html' });
+        res.end('<h1>404 - Not Found</h1>');
+      } else {
+        res.writeHead(500);
+        res.end('Server Error');
