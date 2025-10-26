@@ -43,3 +43,18 @@ const server = http.createServer((req, res) => {
       } else {
         res.writeHead(500);
         res.end('Server Error');
+      }
+      return;
+    }
+
+    const ext = path.extname(filePath).toLowerCase();
+    const contentType = mimeTypes[ext] || 'application/octet-stream';
+    res.writeHead(200, { 'Content-Type': contentType });
+    res.end(data);
+  });
+});
+
+server.listen(PORT, () => {
+  console.log(`✅ Rakshak server running at http://localhost:${PORT}`);
+  console.log(`   Press Ctrl+C to stop.`);
+});
