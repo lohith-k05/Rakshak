@@ -1,8 +1,14 @@
 {
   "name": "rakshak",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Rakshak — India's citizen-powered public safety platform for incident reporting and tracking",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
-  }
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["safety", "public-safety", "incident-reporting", "citizen", "authority"],
+  "author": "Rakshak Team",
+  "license": "ISC",
+  "type": "commonjs"
 }
