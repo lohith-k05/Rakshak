@@ -1,0 +1,75 @@
+/* ==========================================================================
+   RAKSHAK — Smart City Safety & Public Grievance Portal
+   Official Government Administration Design System
+   ========================================================================== */
+
+:root {
+  /* Core Government Palette */
+  --navy-950: #07162c;
+  --navy-900: #0b2242;
+  --navy-800: #12335e;
+  --navy-700: #1a457a;
+  --navy-600: #235898;
+  --navy-100: #e6eef8;
+  --navy-50: #f2f6fb;
+
+  /* Backgrounds & Surfaces */
+  --bg-page: #f4f6f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-muted: #edf1f7;
+
+  /* Borders */
+  --border-light: #e2e8f0;
+  --border-medium: #cbd5e1;
+  --border-strong: #94a3b8;
+
+  /* Typography */
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  /* Accent & Status Colors */
+  --accent-teal: #0f766e;
+  --accent-teal-bg: #ccfbf1;
+  --accent-teal-light: #f0fdfa;
+
+  --success: #15803d;
+  --success-bg: #dcfce7;
+  --success-border: #bbf7d0;
+
+  --warning: #b45309;
+  --warning-bg: #fef3c7;
+  --warning-border: #fde68a;
+
+  --orange: #c2410c;
+  --orange-bg: #ffedd5;
+  --orange-border: #fed7aa;
+
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --danger-border: #fecaca;
+
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --info-border: #bfdbfe;
+
+  --rejected: #475569;
+  --rejected-bg: #f1f5f9;
+  --rejected-border: #cbd5e1;
+
+  /* Tricolor / Civic Accent */
+  --civic-saffron: #d97706;
+  --civic-green: #15803d;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.1);
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
