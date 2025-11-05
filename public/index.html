@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RAKSHAK — AI-Powered Smart City Safety & Public Grievance Management System. Official Citizen & Municipal Authority Portal.">
+  <title>RAKSHAK — Smart City Safety &amp; Public Grievance Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body data-page="home">
+  <div class="page-wrapper">
+
+    <!-- ===== OFFICIAL TOP UTILITY BAR ===== -->
+    <div class="gov-topbar">
+      <div class="container gov-topbar__inner">
+        <div class="gov-topbar__left">
+          <span class="gov-topbar__emblem">🏛️ Smart City Municipal &amp; Public Safety Administration</span>
+          <span class="gov-topbar__divider">|</span>
+          <span>Official Public Grievance Redressal Portal</span>
+        </div>
+        <div class="gov-topbar__right">
+          <span>Emergency: <strong class="gov-topbar__helpline">112</strong></span>
+          <span class="gov-topbar__divider">|</span>
+          <span>Civic Helpdesk: <strong>1969</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== HEADER & NAVIGATION ===== -->
+    <header class="navbar" id="navbar">
+      <div class="container navbar__inner">
+        <a href="/" class="navbar__logo">
+          <svg class="navbar__logo-icon" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 3 L35 10 L35 21 C35 30 28 36 20 38 C12 36 5 30 5 21 L5 10 Z" fill="#0b2242" stroke="#d97706" stroke-width="2"/>
+            <path d="M14 20 L18.5 24.5 L26.5 16" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="navbar__brand-text">
+            <span class="navbar__brand-title">RAKSHAK</span>
+            <span class="navbar__brand-sub">Smart City Safety &amp; Public Grievance Portal</span>
+          </span>
+        </a>
+
+        <nav class="navbar__links" id="nav-links" aria-label="Primary Navigation">
+          <a href="/" class="navbar__link active">Home</a>
+          <a href="#about" class="navbar__link">About Rakshak</a>
+          <a href="#services" class="navbar__link">Citizen Services</a>
+          <a href="/citizen.html" class="navbar__link" data-role="citizen">Register Complaint</a>
+          <a href="/report.html" class="navbar__link" data-role="citizen">Track Complaint</a>
+          <a href="#announcements" class="navbar__link">Public Announcements</a>
+          <a href="#contact" class="navbar__link">Contact / Help</a>
+          <a href="/authority.html" class="navbar__link" data-role="authority" style="display:none;">Authority Dashboard</a>
+        </nav>
+
+        <div class="navbar__actions" id="nav-auth-actions">
+          <a href="/authority.html" class="navbar__auth-btn" id="nav-login-link">Authority Login</a>
+        </div>
+
+        <button type="button" class="navbar__toggle" id="nav-toggle" aria-label="Toggle navigation menu">
