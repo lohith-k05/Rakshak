@@ -93,3 +93,103 @@ function updateReportStatus(id, status, notes) {
 
 function generateId() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let id = 'RK-';
+  for (let i = 0; i < 6; i++) {
+    id += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return id;
+}
+
+// ===== SEED DATA =====
+function seedData() {
+  if (localStorage.getItem(SEED_KEY)) return;
+
+  const now = new Date();
+  const reports = [
+    {
+      id: 'RK-A7X3K9',
+      type: 'theft',
+      title: 'Bicycle stolen from apartment parking',
+      description: 'My mountain bike (blue Trek Marlin 7) was stolen from the ground floor parking of Sunrise Apartments between 11 PM and 6 AM. The lock was cut. CCTV footage may be available from the building security.',
+      severity: 'medium',
+      location: 'Sunrise Apartments, Sector 45, Gurugram',
+      contact: 'rahul.sharma@email.com',
+      phone: '9876543210',
+      status: 'progress',
+      createdAt: new Date(now - 2 * 86400000).toISOString(),
+      updatedAt: new Date(now - 86400000).toISOString(),
+      notes: 'CCTV footage collected. Investigation in progress. Two suspects identified.'
+    },
+    {
+      id: 'RK-B4M8P2',
+      type: 'accident',
+      title: 'Major pothole causing accidents on MG Road',
+      description: 'A large pothole (approximately 3 feet wide) has formed on MG Road near the central mall junction. Two motorcycle accidents have already occurred this week. Urgent road repair needed before more people get hurt.',
+      severity: 'high',
+      location: 'MG Road, Near Central Mall Junction, Bangalore',
+      contact: 'priya.patel@email.com',
+      phone: '8765432109',
+      status: 'pending',
+      createdAt: new Date(now - 1 * 86400000).toISOString(),
+      updatedAt: new Date(now - 1 * 86400000).toISOString(),
+      notes: ''
+    },
+    {
+      id: 'RK-C2N6R5',
+      type: 'fire',
+      title: 'Electrical fire in abandoned warehouse',
+      description: 'Smoke was spotted coming from the abandoned textile warehouse on Industrial Road. The fire seems to have started from old electrical wiring. Fire department was called but the building remains a hazard.',
+      severity: 'critical',
+      location: 'Industrial Road, Warehouse #14, Surat',
+      contact: 'amit.verma@email.com',
+      phone: '7654321098',
+      status: 'resolved',
+      createdAt: new Date(now - 5 * 86400000).toISOString(),
+      updatedAt: new Date(now - 3 * 86400000).toISOString(),
+      notes: 'Fire department responded within 15 minutes. Building secured and condemned. Electrical lines disconnected by power utility company.'
+    },
+    {
+      id: 'RK-D9J4W7',
+      type: 'harassment',
+      title: 'Street harassment near college campus',
+      description: 'Multiple students have reported being harassed by a group of individuals loitering near the south gate of the engineering college. Incidents occur mostly in the evening hours between 5-8 PM.',
+      severity: 'high',
+      location: 'South Gate, VIT Engineering College, Chennai',
+      contact: 'anita.reddy@email.com',
+      phone: '6543210987',
+      status: 'progress',
+      createdAt: new Date(now - 3 * 86400000).toISOString(),
+      updatedAt: new Date(now - 1 * 86400000).toISOString(),
+      notes: 'Police patrol increased in the area. CCTV installation approved for the stretch.'
+    },
+    {
+      id: 'RK-E5L2T8',
+      type: 'infrastructure',
+      title: 'Broken streetlights on Ring Road stretch',
+      description: 'A stretch of approximately 500 meters on the Outer Ring Road between exits 12 and 14 has no working streetlights. This has been the case for over two weeks, making it extremely dangerous for night commuters.',
+      severity: 'medium',
+      location: 'Outer Ring Road, Exit 12-14, Hyderabad',
+      contact: 'vikram.singh@email.com',
+      phone: '5432109876',
+      status: 'pending',
+      createdAt: new Date(now - 4 * 86400000).toISOString(),
+      updatedAt: new Date(now - 4 * 86400000).toISOString(),
+      notes: ''
+    },
+    {
+      id: 'RK-F8H3Q1',
+      type: 'other',
+      title: 'Illegal dumping of construction waste',
+      description: 'Construction waste is being illegally dumped in the empty plot next to the community park. This is creating health hazards and breeding ground for mosquitoes. Multiple complaints to local ward office have gone unanswered.',
+      severity: 'low',
+      location: 'Plot #23, Near Community Park, Whitefield, Bangalore',
+      contact: 'deepa.nair@email.com',
+      phone: '4321098765',
+      status: 'resolved',
+      createdAt: new Date(now - 7 * 86400000).toISOString(),
+      updatedAt: new Date(now - 2 * 86400000).toISOString(),
+      notes: 'Municipal corporation cleaned the area. Warning issued to the construction company. Regular monitoring scheduled.'
+    }
+  ];
+
+  saveReports(reports);
