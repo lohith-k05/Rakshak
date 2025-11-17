@@ -193,3 +193,83 @@ function seedData() {
   ];
 
   saveReports(reports);
+  localStorage.setItem(SEED_KEY, 'true');
+}
+
+// ===== HELPERS =====
+function formatDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return d.toLocaleDateString('en-IN', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+}
+
+function formatDateShort(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function getTypeLabel(type) {
+  const labels = {
+    theft: '🔒 Theft',
+    accident: '⚠️ Accident / Hazard',
+    fire: '🔥 Fire / Electrical',
+    harassment: '🚨 Harassment',
+    infrastructure: '🏗️ Infrastructure',
+    other: '📋 Other Civic Issue'
+  };
+  return labels[type] || type;
+}
+
+function getTypeIcon(type) {
+  const icons = { theft: '🔒', accident: '⚠️', fire: '🔥', harassment: '🚨', infrastructure: '🏗️', other: '📋' };
+  return icons[type] || '📋';
+}
+
+function getStatusLabel(status) {
+  const labels = {
+    pending: 'Pending',
+    progress: 'Under Review',
+    resolved: 'Resolved',
+    rejected: 'Rejected'
+  };
+  return labels[status] || status;
+}
+
+function getStatusBadgeClass(status) {
+  const classes = {
+    pending: 'badge--pending',
+    progress: 'badge--progress',
+    resolved: 'badge--resolved',
+    rejected: 'badge--rejected'
+  };
+  return classes[status] || '';
+}
+
+function getSeverityBadgeClass(severity) {
+  return `badge--severity-${severity}`;
+}
+
+function escapeHTML(str) {
+  if (!str) return '';
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function showToast(message, type = 'success') {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const toast = document.createElement('div');
+  toast.className = `toast toast--${type}`;
+  toast.innerHTML = `<span>${type === 'success' ? '✓' : type === 'error' ? '✗' : 'ℹ'}</span> ${escapeHTML(message)}`;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3200);
+}
+
+function isAuthorityLoggedIn() {
