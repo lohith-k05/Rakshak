@@ -273,3 +273,58 @@ function showToast(message, type = 'success') {
 }
 
 function isAuthorityLoggedIn() {
+  return sessionStorage.getItem(AUTH_KEY) === 'true';
+}
+
+// ===== GEOGRAPHICAL AREA & COORDINATE RESOLVER =====
+function resolveGeoArea(locationStr) {
+  const loc = (locationStr || '').toLowerCase();
+  if (loc.includes('bangalore') || loc.includes('bengaluru') || loc.includes('whitefield') || loc.includes('mg road')) {
+    return { area: 'Bangalore', ...CITY_COORDS['Bangalore'] };
+  }
+  if (loc.includes('gurugram') || loc.includes('gurgaon') || loc.includes('delhi') || loc.includes('noida')) {
+    return { area: 'Gurugram / Delhi NCR', ...CITY_COORDS['Gurugram / Delhi NCR'] };
+  }
+  if (loc.includes('surat')) {
+    return { area: 'Surat', ...CITY_COORDS['Surat'] };
+  }
+  if (loc.includes('chennai')) {
+    return { area: 'Chennai', ...CITY_COORDS['Chennai'] };
+  }
+  if (loc.includes('hyderabad')) {
+    return { area: 'Hyderabad', ...CITY_COORDS['Hyderabad'] };
+  }
+  if (loc.includes('mumbai')) {
+    return { area: 'Mumbai', ...CITY_COORDS['Mumbai'] };
+  }
+  if (loc.includes('pune')) {
+    return { area: 'Pune', ...CITY_COORDS['Pune'] };
+  }
+  if (loc.includes('kolkata')) {
+    return { area: 'Kolkata', ...CITY_COORDS['Kolkata'] };
+  }
+  if (loc.includes('jaipur')) {
+    return { area: 'Jaipur', ...CITY_COORDS['Jaipur'] };
+  }
+  if (loc.includes('lucknow')) {
+    return { area: 'Lucknow', ...CITY_COORDS['Lucknow'] };
+  }
+  if (loc.includes('ahmedabad')) {
+    return { area: 'Ahmedabad', ...CITY_COORDS['Ahmedabad'] };
+  }
+
+  // Deterministic fallback within India for custom locations
+  let hash = 0;
+  for (let i = 0; i < loc.length; i++) {
+    hash = (hash * 31 + loc.charCodeAt(i)) % 10000;
+  }
+  const lat = 14.5 + (hash % 140) * 0.1;
+  const lng = 73.5 + ((hash >> 3) % 120) * 0.1;
+  const parts = (locationStr || 'Other Zone').split(',');
+  const areaName = parts[parts.length - 1].trim() || 'Other Zone';
+  return { area: areaName, lat, lng, label: areaName };
+}
+
+// ===== NAVIGATION & ROLE ACCESS =====
+function initNav() {
+  const toggle = document.getElementById('nav-toggle');
