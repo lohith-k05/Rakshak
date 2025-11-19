@@ -328,3 +328,68 @@ function resolveGeoArea(locationStr) {
 // ===== NAVIGATION & ROLE ACCESS =====
 function initNav() {
   const toggle = document.getElementById('nav-toggle');
+  const links = document.getElementById('nav-links');
+
+  if (toggle && links) {
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('active');
+      links.classList.toggle('active');
+    });
+
+    links.querySelectorAll('.navbar__link').forEach(link => {
+      link.addEventListener('click', () => {
+        toggle.classList.remove('active');
+        links.classList.remove('active');
+      });
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('.navbar');
+    if (nav) {
+      nav.classList.toggle('scrolled', window.scrollY > 15);
+    }
+  });
+
+  updateRoleNavigation();
+}
+
+function updateRoleNavigation() {
+  const loggedIn = isAuthorityLoggedIn();
+  const page = document.body.dataset.page;
+
+  // Toggle role-specific links on public pages
+  if (page !== 'authority') {
+    document.querySelectorAll('[data-role="authority"]').forEach(el => {
+      el.style.display = loggedIn ? 'inline-block' : 'none';
+    });
+
+    const authActions = document.getElementById('nav-auth-actions');
+    if (authActions) {
+      if (loggedIn) {
+        authActions.innerHTML = `
+          <a href="/authority.html" class="navbar__auth-btn">Authority Dashboard</a>
+          <button type="button" class="navbar__auth-btn navbar__auth-btn--outline" id="global-logout-btn">Logout</button>
+        `;
+        const logoutBtn = document.getElementById('global-logout-btn');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', () => {
+            sessionStorage.removeItem(AUTH_KEY);
+            showToast('Signed out of Authority session.', 'success');
+            updateRoleNavigation();
+          });
+        }
+      } else {
+        authActions.innerHTML = `<a href="/authority.html" class="navbar__auth-btn" id="nav-login-link">Authority Login</a>`;
+      }
+    }
+  }
+}
+
+// ===== ANNOUNCEMENTS RENDERER =====
+function renderAnnouncements(containerId, compact = false) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  container.innerHTML = ANNOUNCEMENTS.map(ann => {
+    const cardClass = ann.priority === 'urgent'
