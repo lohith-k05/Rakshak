@@ -393,3 +393,56 @@ function renderAnnouncements(containerId, compact = false) {
 
   container.innerHTML = ANNOUNCEMENTS.map(ann => {
     const cardClass = ann.priority === 'urgent'
+      ? 'announcement-card announcement-card--urgent'
+      : ann.priority === 'advisory'
+        ? 'announcement-card announcement-card--advisory'
+        : 'announcement-card';
+
+    return `
+      <article class="${cardClass}">
+        <div class="announcement-card__meta">
+          <span><strong>${escapeHTML(ann.department)}</strong></span>
+          <span>${escapeHTML(ann.date)}</span>
+        </div>
+        <h3 class="announcement-card__title" style="${compact ? 'font-size:0.92rem;' : ''}">${escapeHTML(ann.title)}</h3>
+        <p class="announcement-card__body" style="${compact ? 'font-size:0.82rem;' : ''}">${escapeHTML(ann.body)}</p>
+      </article>
+    `;
+  }).join('');
+}
+
+// ===== LANDING PAGE =====
+function initLanding() {
+  const reports = getReports();
+  const total = reports.length;
+  const pending = reports.filter(r => r.status === 'pending').length;
+  const progress = reports.filter(r => r.status === 'progress').length;
+  const resolved = reports.filter(r => r.status === 'resolved').length;
+  const rate = total > 0 ? Math.round((resolved / total) * 100) : 0;
+  const zones = new Set(reports.map(r => resolveGeoArea(r.location).area)).size;
+
+  const mapValues = {
+    'home-live-total': total,
+    'home-live-pending': pending,
+    'home-live-progress': progress,
+    'home-live-resolved': resolved,
+    'stat-home-total': total,
+    'stat-home-resolved': resolved,
+    'stat-home-rate': `${rate}%`,
+    'stat-home-zones': Math.max(zones, 1)
+  };
+
+  Object.entries(mapValues).forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  });
+
+  renderAnnouncements('home-announcements-list', false);
+}
+
+// ===== CITIZEN PAGE — MULTI-STEP FORM =====
+function initCitizenForm() {
+  renderAnnouncements('citizen-announcements-list', true);
+
+  let currentStep = 0;
+  const panels = document.querySelectorAll('.wizard__panel');
