@@ -100,3 +100,46 @@
                   <span class="wizard__step-label">Location</span>
                 </div>
                 <div class="wizard__step-line"></div>
+                <div class="wizard__step-wrap">
+                  <div class="wizard__step-dot">4</div>
+                  <span class="wizard__step-label">Review</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 1: Category -->
+            <div class="wizard__panel active" id="step-1">
+              <h2 style="font-size: 1.25rem; margin-bottom: 0.35rem;">Step 1: Select Complaint Category</h2>
+              <p style="color: var(--text-muted); margin-bottom: 1.35rem; font-size: 0.9rem;">Choose the category that best matches the issue you are reporting.</p>
+
+              <div class="type-grid">
+                <div class="type-card" data-type="theft" role="button" tabindex="0">
+                  <div class="type-card__icon">🔒</div>
+                  <div class="type-card__label">Theft</div>
+                  <div class="type-card__desc">Stolen vehicle, bike, or property</div>
+                </div>
+                <div class="type-card" data-type="accident" role="button" tabindex="0">
+                  <div class="type-card__icon">⚠️</div>
+                  <div class="type-card__label">Accident / Hazard</div>
+                  <div class="type-card__desc">Road collision or dangerous pothole</div>
+                </div>
+                <div class="type-card" data-type="fire" role="button" tabindex="0">
+                  <div class="type-card__icon">🔥</div>
+                  <div class="type-card__label">Fire / Electrical</div>
+                  <div class="type-card__desc">Fire outbreak or exposed wiring</div>
+                </div>
+                <div class="type-card" data-type="harassment" role="button" tabindex="0">
+                  <div class="type-card__icon">🚨</div>
+                  <div class="type-card__label">Harassment</div>
+                  <div class="type-card__desc">Unsafe streets or public nuisance</div>
+                </div>
+                <div class="type-card" data-type="infrastructure" role="button" tabindex="0">
+                  <div class="type-card__icon">🏗️</div>
+                  <div class="type-card__label">Infrastructure</div>
+                  <div class="type-card__desc">Streetlights, roads, water, drains</div>
+                </div>
+                <div class="type-card" data-type="other" role="button" tabindex="0">
+                  <div class="type-card__icon">📋</div>
+                  <div class="type-card__label">Other Civic Issue</div>
+                  <div class="type-card__desc">Waste dumping or general grievance</div>
+                </div>
