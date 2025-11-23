@@ -143,3 +143,38 @@
                   <div class="type-card__label">Other Civic Issue</div>
                   <div class="type-card__desc">Waste dumping or general grievance</div>
                 </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Details -->
+            <div class="wizard__panel" id="step-2">
+              <h2 style="font-size: 1.25rem; margin-bottom: 0.35rem;">Step 2: Complaint Details</h2>
+              <p style="color: var(--text-muted); margin-bottom: 1.35rem; font-size: 0.9rem;">Write a clear summary so officers can understand and act quickly.</p>
+
+              <div class="form-group">
+                <label class="form-label" for="report-title">Complaint Subject / Title *</label>
+                <input type="text" class="form-input" id="report-title" placeholder="e.g., Broken streetlights on Station Road" maxlength="120">
+                <div class="form-error">Please enter a brief subject for your complaint.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="report-description">Detailed Description *</label>
+                <textarea class="form-textarea" id="report-description" placeholder="Explain what happened, nearby landmarks, and any immediate risks..." rows="5"></textarea>
+                <div class="form-error">Please provide a description of the incident.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Urgency / Severity Level</label>
+                <div class="severity-selector">
+                  <button type="button" class="severity-btn" data-severity="low">🟢 Low</button>
+                  <button type="button" class="severity-btn" data-severity="medium">🟡 Medium</button>
+                  <button type="button" class="severity-btn" data-severity="high">🟠 High</button>
+                  <button type="button" class="severity-btn" data-severity="critical">🔴 Critical</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="report-date">Date &amp; Time of Incident</label>
+                <input type="datetime-local" class="form-input" id="report-date">
+              </div>
+            </div>
