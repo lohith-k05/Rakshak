@@ -178,3 +178,45 @@
                 <input type="datetime-local" class="form-input" id="report-date">
               </div>
             </div>
+
+            <!-- Step 3: Location & Contact -->
+            <div class="wizard__panel" id="step-3">
+              <h2 style="font-size: 1.25rem; margin-bottom: 0.35rem;">Step 3: Location &amp; Contact Information</h2>
+              <p style="color: var(--text-muted); margin-bottom: 1.35rem; font-size: 0.9rem;">Provide the exact location and your contact details for status updates.</p>
+
+              <div class="form-group">
+                <label class="form-label" for="report-location">Incident Location (Address, Landmark, City) *</label>
+                <input type="text" class="form-input" id="report-location" placeholder="e.g., MG Road, Near Central Mall Junction, Bangalore">
+                <div class="form-error">Please provide the incident location.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="report-contact">Citizen Email Address *</label>
+                <input type="email" class="form-input" id="report-contact" placeholder="your.name@example.com">
+                <div class="form-error">Please provide a valid email address.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="report-phone">Mobile Number (Optional)</label>
+                <input type="tel" class="form-input" id="report-phone" placeholder="+91 98765 43210">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="report-evidence">Supporting Images or Documents (Optional)</label>
+                <div class="upload-area" id="upload-dropzone">
+                  <input type="file" id="report-evidence" accept="image/*,.pdf" multiple style="display: none;">
+                  <div class="upload-area__icon">📎</div>
+                  <p class="upload-area__text">
+                    Click to <span>browse files</span> or drag and drop supporting photos/documents
+                  </p>
+                  <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 0.35rem;">
+                    Accepted: JPG, PNG, PDF (max 5MB per file)
+                  </p>
+                </div>
+                <div class="upload-file-list" id="upload-file-list"></div>
+              </div>
+            </div>
+
+            <!-- Step 4: Review -->
+            <div class="wizard__panel" id="step-4">
+              <h2 style="font-size: 1.25rem; margin-bottom: 0.35rem;">Step 4: Review &amp; Submit Complaint</h2>
