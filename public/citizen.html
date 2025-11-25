@@ -220,3 +220,123 @@
             <!-- Step 4: Review -->
             <div class="wizard__panel" id="step-4">
               <h2 style="font-size: 1.25rem; margin-bottom: 0.35rem;">Step 4: Review &amp; Submit Complaint</h2>
+              <p style="color: var(--text-muted); margin-bottom: 1.35rem; font-size: 0.9rem;">Please verify all details below before submitting to authorities.</p>
+
+              <div class="review-panel">
+                <div class="review-item">
+                  <span class="review-item__label">Category</span>
+                  <span class="review-item__value" id="review-type">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item__label">Subject</span>
+                  <span class="review-item__value" id="review-title">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item__label">Description</span>
+                  <span class="review-item__value" id="review-description">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item__label">Severity</span>
+                  <span class="review-item__value" id="review-severity">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item__label">Incident Date</span>
+                  <span class="review-item__value" id="review-date">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item__label">Location</span>
+                  <span class="review-item__value" id="review-location">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item__label">Email</span>
+                  <span class="review-item__value" id="review-contact">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item__label">Phone</span>
+                  <span class="review-item__value" id="review-phone">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item__label">Attachments</span>
+                  <span class="review-item__value" id="review-attachments">None</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Wizard Actions -->
+            <div class="wizard__actions">
+              <button type="button" class="btn btn--secondary" id="wizard-prev" style="display: none;">← Previous</button>
+              <div style="margin-left: auto; display: flex; gap: 0.6rem;">
+                <button type="button" class="btn btn--primary" id="wizard-next">Next Step →</button>
+                <button type="button" class="btn btn--teal" id="wizard-submit" style="display: none;">Submit Official Complaint</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Success Screen -->
+          <div class="success-screen" id="success-screen">
+            <div class="success-screen__icon">✅</div>
+            <h2>Complaint Registered Successfully</h2>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+              Your grievance has been logged in the RAKSHAK system and routed to the concerned municipal/safety authority.
+            </p>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 1rem;">Official Complaint Tracking ID:</p>
+            <div class="success-screen__ticket" id="success-ticket-id">—</div>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">
+              Please save this Tracking ID to check the status and authority notes at any time.
+            </p>
+            <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+              <a href="/report.html" class="btn btn--primary">Track This Complaint</a>
+              <a href="/citizen.html" class="btn btn--secondary">Register Another Complaint</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Citizen Guidance & Public Safety Announcements -->
+        <aside class="citizen-sidebar">
+          <div class="card">
+            <h3 style="font-size: 1rem; margin-bottom: 0.65rem;">Already Filed a Complaint?</h3>
+            <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 1rem;">
+              Check whether your complaint is Pending, Under Review, Resolved, or Rejected, and view your full complaint history.
+            </p>
+            <a href="/report.html" class="btn btn--secondary btn--sm" style="width: 100%;">Track Complaint &amp; History →</a>
+          </div>
+
+          <div class="card" style="background-color: var(--bg-subtle);">
+            <h3 style="font-size: 1rem; margin-bottom: 0.65rem;">Citizen Filing Guidelines</h3>
+            <ul class="info-list" style="margin-top: 0.5rem;">
+              <li><span class="info-list__check">•</span><span>For life-threatening emergencies, call <strong>112</strong> immediately.</span></li>
+              <li><span class="info-list__check">•</span><span>Include a clear landmark and city name so field teams can locate the site.</span></li>
+              <li><span class="info-list__check">•</span><span>Attach photos or documents if available to speed up verification.</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">Public Safety Announcements</h3>
+            <div id="citizen-announcements-list" style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__bottom" style="border-top: none; padding-top: 0;">
+          <span>© 2026 RAKSHAK — Smart City Safety &amp; Public Grievance Portal.</span>
+          <div style="display: flex; gap: 1.25rem;">
+            <a href="/" class="footer__link">Home</a>
+            <a href="/citizen.html" class="footer__link">Register Complaint</a>
+            <a href="/report.html" class="footer__link">Track Complaint</a>
+            <a href="/authority.html" class="footer__link">Authority Portal</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script src="/js/script.js"></script>
+</body>
+</html>
