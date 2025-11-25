@@ -793,3 +793,268 @@ main {
 
 .announcement-card--urgent {
   border-left-color: var(--danger);
+}
+
+.announcement-card--advisory {
+  border-left-color: var(--warning);
+}
+
+.announcement-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.announcement-card__title {
+  font-size: 1rem;
+  color: var(--navy-900);
+}
+
+.announcement-card__body {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- Features / Services Grid ---------- */
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.feature-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  background-color: var(--navy-50);
+  color: var(--navy-800);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--navy-100);
+}
+
+.card__title {
+  font-size: 1.05rem;
+  margin-bottom: 0.45rem;
+}
+
+.card__text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- About & Contact Band ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.info-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.info-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.info-list__check {
+  color: var(--accent-teal);
+  font-weight: 700;
+}
+
+/* ---------- Forms & Inputs ---------- */
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  margin-bottom: 0.4rem;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 0.62rem 0.85rem;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.93rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--navy-700);
+  box-shadow: 0 0 0 3px rgba(26, 69, 122, 0.12);
+}
+
+.form-error {
+  display: none;
+  color: var(--danger);
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+  font-weight: 500;
+}
+
+.form-group.error .form-input,
+.form-group.error .form-textarea,
+.form-group.error .form-select {
+  border-color: var(--danger);
+}
+
+.form-group.error .form-error {
+  display: block;
+}
+
+/* ---------- Citizen Grievance Portal Page ---------- */
+.page-banner {
+  background-color: var(--navy-900);
+  color: #ffffff;
+  padding: 2rem 0;
+  border-bottom: 3px solid var(--civic-saffron);
+}
+
+.page-banner h1 {
+  color: #ffffff;
+  font-size: 1.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.page-banner p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.citizen-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 0.75fr;
+  gap: 2rem;
+  padding: 2.25rem 0 3.5rem;
+  align-items: start;
+}
+
+.wizard {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.wizard__progress {
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.wizard__step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.wizard__step-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.wizard__step-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.wizard__step-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--bg-muted);
+  border: 2px solid var(--border-medium);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+
+.wizard__step-dot.active {
+  background-color: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #ffffff;
+}
+
+.wizard__step-dot.completed {
+  background-color: var(--accent-teal);
+  border-color: var(--accent-teal);
+  color: #ffffff;
+}
+
+.wizard__step-line {
+  flex: 1;
+  height: 2px;
+  background-color: var(--border-light);
+  margin: 0 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.wizard__step-line.active {
+  background-color: var(--accent-teal);
+}
+
+.wizard__panel {
+  display: none;
+}
+
+.wizard__panel.active {
+  display: block;
+}
+
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+}
+
+.type-card {
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 0.9rem;
+  text-align: center;
+  cursor: pointer;
+  background-color: var(--bg-subtle);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.type-card:hover {
+  border-color: var(--navy-600);
+  background-color: var(--navy-50);
+}
