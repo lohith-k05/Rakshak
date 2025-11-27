@@ -446,3 +446,180 @@ function initCitizenForm() {
 
   let currentStep = 0;
   const panels = document.querySelectorAll('.wizard__panel');
+  const dots = document.querySelectorAll('.wizard__step-dot');
+  const lines = document.querySelectorAll('.wizard__step-line');
+  const nextBtn = document.getElementById('wizard-next');
+  const prevBtn = document.getElementById('wizard-prev');
+  const submitBtn = document.getElementById('wizard-submit');
+  const wizard = document.querySelector('.wizard');
+  const successScreen = document.querySelector('.success-screen');
+
+  if (!panels.length) return;
+
+  const formData = {
+    type: '',
+    title: '',
+    description: '',
+    severity: 'medium',
+    date: '',
+    location: '',
+    contact: '',
+    phone: '',
+    attachments: []
+  };
+
+  // File upload handling
+  const dropzone = document.getElementById('upload-dropzone');
+  const fileInput = document.getElementById('report-evidence');
+  const fileList = document.getElementById('upload-file-list');
+
+  function renderSelectedFiles() {
+    if (!fileList) return;
+    fileList.innerHTML = formData.attachments.map((f, idx) => `
+      <div class="upload-file-item">
+        <span>📄 ${escapeHTML(f.name)} (${Math.max(1, Math.round(f.size / 1024))} KB)</span>
+        <button type="button" class="btn btn--secondary btn--sm" onclick="removeAttachment(${idx})" style="padding:0.15rem 0.45rem;">Remove</button>
+      </div>
+    `).join('');
+  }
+
+  window.removeAttachment = function(index) {
+    formData.attachments.splice(index, 1);
+    renderSelectedFiles();
+  };
+
+  if (dropzone && fileInput) {
+    dropzone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      files.forEach(file => {
+        if (file.size <= 5 * 1024 * 1024) {
+          formData.attachments.push({ name: file.name, size: file.size, type: file.type });
+        } else {
+          showToast(`${file.name} exceeds 5MB limit`, 'error');
+        }
+      });
+      renderSelectedFiles();
+      fileInput.value = '';
+    });
+  }
+
+  function goToStep(step) {
+    panels.forEach(p => p.classList.remove('active'));
+    dots.forEach(d => d.classList.remove('active', 'completed'));
+    lines.forEach(l => l.classList.remove('active'));
+
+    panels[step].classList.add('active');
+
+    for (let i = 0; i < dots.length; i++) {
+      if (i < step) {
+        dots[i].classList.add('completed');
+        dots[i].innerHTML = '✓';
+      } else if (i === step) {
+        dots[i].classList.add('active');
+        dots[i].innerHTML = i + 1;
+      } else {
+        dots[i].innerHTML = i + 1;
+      }
+    }
+
+    for (let i = 0; i < lines.length; i++) {
+      if (i < step) lines[i].classList.add('active');
+    }
+
+    prevBtn.style.display = step === 0 ? 'none' : 'inline-flex';
+    nextBtn.style.display = step === panels.length - 1 ? 'none' : 'inline-flex';
+    submitBtn.style.display = step === panels.length - 1 ? 'inline-flex' : 'none';
+
+    currentStep = step;
+    if (step === panels.length - 1) populateReview();
+  }
+
+  function validateStep(step) {
+    let valid = true;
+
+    if (step === 0) {
+      if (!formData.type) {
+        showToast('Please select a complaint category to continue.', 'error');
+        valid = false;
+      }
+    } else if (step === 1) {
+      const title = document.getElementById('report-title');
+      const desc = document.getElementById('report-description');
+      formData.title = title.value.trim();
+      formData.description = desc.value.trim();
+
+      title.parentElement.classList.toggle('error', !formData.title);
+      desc.parentElement.classList.toggle('error', !formData.description);
+
+      if (!formData.title || !formData.description) {
+        valid = false;
+        showToast('Please fill in the complaint subject and description.', 'error');
+      }
+    } else if (step === 2) {
+      const location = document.getElementById('report-location');
+      const contact = document.getElementById('report-contact');
+      const dateField = document.getElementById('report-date');
+
+      formData.location = location.value.trim();
+      formData.contact = contact.value.trim();
+      formData.phone = document.getElementById('report-phone')?.value.trim() || '';
+      formData.date = dateField.value;
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.contact);
+      location.parentElement.classList.toggle('error', !formData.location);
+      contact.parentElement.classList.toggle('error', !emailValid);
+
+      if (!formData.location || !emailValid) {
+        valid = false;
+        showToast('Please provide a valid location and email address.', 'error');
+      }
+    }
+
+    return valid;
+  }
+
+  function populateReview() {
+    const items = {
+      'review-type': getTypeLabel(formData.type),
+      'review-title': formData.title,
+      'review-description': formData.description.length > 140 ? formData.description.substring(0, 140) + '...' : formData.description,
+      'review-severity': formData.severity.charAt(0).toUpperCase() + formData.severity.slice(1),
+      'review-location': formData.location,
+      'review-contact': formData.contact,
+      'review-phone': formData.phone || 'Not provided',
+      'review-date': formData.date ? formatDateShort(formData.date) : 'Current / Not specified',
+      'review-attachments': formData.attachments.length ? formData.attachments.map(a => a.name).join(', ') : 'None'
+    };
+
+    Object.entries(items).forEach(([id, value]) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    });
+  }
+
+  document.querySelectorAll('.type-card').forEach(card => {
+    const selectCard = () => {
+      document.querySelectorAll('.type-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      formData.type = card.dataset.type;
+    };
+    card.addEventListener('click', selectCard);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectCard();
+      }
+    });
+  });
+
+  document.querySelectorAll('.severity-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.severity-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      formData.severity = btn.dataset.severity;
+    });
+  });
+
+  const defaultSeverityBtn = document.querySelector('.severity-btn[data-severity="medium"]');
+  if (defaultSeverityBtn) defaultSeverityBtn.classList.add('active');
