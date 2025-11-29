@@ -143,3 +143,59 @@
               <div class="timeline__step">
                 <div class="timeline__dot">🔄</div>
                 <span class="timeline__label">Under Review</span>
+              </div>
+              <div class="timeline__step">
+                <div class="timeline__dot" id="timeline-final-dot">✅</div>
+                <span class="timeline__label" id="timeline-final-label">Resolved</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 style="margin-bottom: 0.5rem; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">Official Authority Remarks</h4>
+            <p id="tracker-report-notes" style="font-size: 0.94rem; color: var(--text-secondary);">No authority notes recorded yet.</p>
+          </div>
+        </div>
+
+        <!-- Complaint History Section -->
+        <div class="recent-reports">
+          <div class="recent-reports__header">
+            <div>
+              <h2 style="font-size: 1.25rem;">Complaint History</h2>
+              <p style="font-size: 0.86rem; color: var(--text-muted);">Select any complaint below to view its full status and authority notes.</p>
+            </div>
+            <div class="filter-tabs" id="history-filter-tabs">
+              <button type="button" class="filter-tab active" data-history-filter="all">All</button>
+              <button type="button" class="filter-tab" data-history-filter="pending">Pending</button>
+              <button type="button" class="filter-tab" data-history-filter="progress">Under Review</button>
+              <button type="button" class="filter-tab" data-history-filter="resolved">Resolved</button>
+              <button type="button" class="filter-tab" data-history-filter="rejected">Rejected</button>
+            </div>
+          </div>
+          <div class="recent-reports__list" id="recent-reports-list">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__bottom" style="border-top: none; padding-top: 0;">
+          <span>© 2026 RAKSHAK — Smart City Safety &amp; Public Grievance Portal.</span>
+          <div style="display: flex; gap: 1.25rem;">
+            <a href="/" class="footer__link">Home</a>
+            <a href="/citizen.html" class="footer__link">Register Complaint</a>
+            <a href="/report.html" class="footer__link">Track Complaint</a>
+            <a href="/authority.html" class="footer__link">Authority Portal</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script src="/js/script.js"></script>
+</body>
+</html>
