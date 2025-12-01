@@ -623,3 +623,126 @@ function initCitizenForm() {
 
   const defaultSeverityBtn = document.querySelector('.severity-btn[data-severity="medium"]');
   if (defaultSeverityBtn) defaultSeverityBtn.classList.add('active');
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (validateStep(currentStep)) goToStep(currentStep + 1);
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => goToStep(currentStep - 1));
+  }
+
+  if (submitBtn) {
+    submitBtn.addEventListener('click', () => {
+      const report = addReport({
+        type: formData.type,
+        title: formData.title,
+        description: formData.description,
+        severity: formData.severity,
+        location: formData.location,
+        contact: formData.contact,
+        phone: formData.phone,
+        date: formData.date,
+        attachments: formData.attachments
+      });
+
+      wizard.style.display = 'none';
+      successScreen.classList.add('visible');
+      document.getElementById('success-ticket-id').textContent = report.id;
+      showToast('Complaint registered successfully!', 'success');
+    });
+  }
+
+  goToStep(0);
+}
+
+// ===== REPORT TRACKER & HISTORY =====
+function initTracker() {
+  const searchInput = document.getElementById('tracker-search');
+  const searchBtn = document.getElementById('tracker-search-btn');
+  const resultSection = document.getElementById('tracker-result');
+
+  if (!searchInput) return;
+
+  let historyFilter = 'all';
+
+  function searchReport() {
+    const query = searchInput.value.trim().toUpperCase();
+    if (!query) {
+      showToast('Please enter a Complaint Tracking ID', 'error');
+      return;
+    }
+
+    const report = getReportById(query);
+    if (!report) {
+      resultSection.classList.remove('visible');
+      showToast(`No complaint found with ID "${query}"`, 'error');
+      return;
+    }
+
+    renderTrackerResult(report);
+  }
+
+  function renderTrackerResult(report) {
+    document.getElementById('tracker-report-id').textContent = report.id;
+    document.getElementById('tracker-report-title').textContent = report.title;
+    document.getElementById('tracker-report-type').textContent = getTypeLabel(report.type);
+    document.getElementById('tracker-report-severity').innerHTML = `<span class="badge ${getSeverityBadgeClass(report.severity)}">${escapeHTML(report.severity)}</span>`;
+    document.getElementById('tracker-report-location').textContent = report.location;
+    document.getElementById('tracker-report-date').textContent = formatDate(report.createdAt);
+    document.getElementById('tracker-report-updated').textContent = formatDate(report.updatedAt);
+    document.getElementById('tracker-report-status').innerHTML = `<span class="badge ${getStatusBadgeClass(report.status)}"><span class="badge__dot"></span>${getStatusLabel(report.status)}</span>`;
+    document.getElementById('tracker-report-description').textContent = report.description;
+
+    const attachEl = document.getElementById('tracker-report-attachments');
+    if (attachEl) {
+      if (report.attachments && report.attachments.length) {
+        attachEl.textContent = `Supporting files attached: ${report.attachments.map(a => a.name).join(', ')}`;
+      } else {
+        attachEl.textContent = '';
+      }
+    }
+
+    const notesEl = document.getElementById('tracker-report-notes');
+    if (notesEl) {
+      notesEl.textContent = report.notes || 'No authority notes recorded yet.';
+    }
+
+    const timelineSteps = document.querySelectorAll('.timeline__step');
+    const progressBar = document.querySelector('.timeline__progress');
+    const finalDot = document.getElementById('timeline-final-dot');
+    const finalLabel = document.getElementById('timeline-final-label');
+
+    timelineSteps.forEach(s => s.classList.remove('active', 'completed', 'rejected'));
+
+    if (report.status === 'rejected') {
+      if (finalDot) finalDot.textContent = '✕';
+      if (finalLabel) finalLabel.textContent = 'Rejected';
+      timelineSteps[0]?.classList.add('completed');
+      timelineSteps[1]?.classList.add('completed');
+      timelineSteps[2]?.classList.add('rejected');
+      if (progressBar) progressBar.style.width = '80%';
+    } else {
+      if (finalDot) finalDot.textContent = '✅';
+      if (finalLabel) finalLabel.textContent = 'Resolved';
+      const statusSteps = ['pending', 'progress', 'resolved'];
+      const statusIndex = Math.max(0, statusSteps.indexOf(report.status));
+      const progressPercent = statusIndex === 0 ? 0 : statusIndex === 1 ? 40 : 80;
+
+      timelineSteps.forEach((stepEl, i) => {
+        if (i < statusIndex) stepEl.classList.add('completed');
+        else if (i === statusIndex) stepEl.classList.add('active');
+      });
+      if (progressBar) progressBar.style.width = progressPercent + '%';
+    }
+
+    resultSection.classList.add('visible');
+    resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  searchBtn.addEventListener('click', searchReport);
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') searchReport();
+  });
