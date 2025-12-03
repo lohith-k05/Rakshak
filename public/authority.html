@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RAKSHAK Authority Intelligence Dashboard — Geographical Heat Maps, Grievance Analytics, and Case Management.">
+  <title>Authority Intelligence Dashboard — RAKSHAK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body data-page="authority">
+
+  <!-- ===== AUTHORITY LOGIN OVERLAY ===== -->
+  <div class="login-overlay" id="login-overlay">
+    <div class="login-card">
+      <div class="login-card__shield">
+        <svg viewBox="0 0 80 95" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M40 5 L72 20 L72 47 C72 67 56 83 40 90 C24 83 8 67 8 47 L8 20 Z" fill="#0b2242" stroke="#d97706" stroke-width="2.5"/>
+          <path d="M28 47 L36 55 L52 39" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <h2>Authority Portal Login</h2>
+      <p class="login-card__subtitle">Authorized Municipal &amp; Police Officers Only. Sign in to access the Administrative Intelligence Dashboard.</p>
+
+      <div class="login-card__error" id="login-error">
+        Invalid credentials. Please check your username and password.
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="login-username">Officer Username</label>
+        <input type="text" class="form-input" id="login-username" placeholder="Enter officer username" autocomplete="username" autofocus>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <input type="password" class="form-input" id="login-password" placeholder="Enter password" autocomplete="current-password">
+      </div>
+
+      <button type="button" class="btn btn--primary" id="login-btn">Sign In to Dashboard</button>
+
+      <div class="login-card__hint">
+        Demo Officer Credentials: <code>admin</code> / <code>rakshak2026</code>
+      </div>
+
+      <a href="/" class="login-card__back">← Return to Public Portal</a>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- ===== OFFICIAL TOP UTILITY BAR ===== -->
+    <div class="gov-topbar">
+      <div class="container gov-topbar__inner">
+        <div class="gov-topbar__left">
+          <span class="gov-topbar__emblem">🏛️ Smart City Command &amp; Control Center</span>
+          <span class="gov-topbar__divider">|</span>
+          <span>Administrative Intelligence &amp; Grievance Redressal</span>
+        </div>
+        <div class="gov-topbar__right">
+          <span>Emergency Desk: <strong class="gov-topbar__helpline">112</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== HEADER & NAVIGATION ===== -->
+    <header class="navbar" id="navbar">
+      <div class="container navbar__inner">
+        <a href="/" class="navbar__logo">
+          <svg class="navbar__logo-icon" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 3 L35 10 L35 21 C35 30 28 36 20 38 C12 36 5 30 5 21 L5 10 Z" fill="#0b2242" stroke="#d97706" stroke-width="2"/>
+            <path d="M14 20 L18.5 24.5 L26.5 16" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="navbar__brand-text">
+            <span class="navbar__brand-title">RAKSHAK</span>
+            <span class="navbar__brand-sub">Authority Intelligence Console</span>
+          </span>
+        </a>
+
+        <nav class="navbar__links" id="nav-links" aria-label="Authority Navigation">
+          <a href="/" class="navbar__link">Home</a>
+          <a href="/authority.html" class="navbar__link active">Authority Dashboard</a>
+          <a href="#heatmap-section" class="navbar__link">Heat Map</a>
+          <a href="#analytics-section" class="navbar__link">Analytics</a>
+          <a href="#grievance-queue" class="navbar__link">Grievance Queue</a>
+          <a href="/report.html" class="navbar__link">Public Tracker</a>
+        </nav>
+
+        <div class="navbar__actions" id="nav-auth-actions">
+          <span class="navbar__role-badge">Officer: Admin</span>
+          <button type="button" class="navbar__auth-btn navbar__auth-btn--outline" id="authority-logout-btn">Logout</button>
+        </div>
+
+        <button type="button" class="navbar__toggle" id="nav-toggle" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== DASHBOARD MAIN ===== -->
+    <main class="dashboard">
+      <div class="container">
