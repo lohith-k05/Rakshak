@@ -222,3 +222,75 @@
                 <span class="legend-item"><span class="legend-swatch legend-swatch--low"></span> Green: Low</span>
               </div>
             </div>
+
+            <div class="heatmap-inspector" id="heatmap-inspector">
+              <h3 class="heatmap-inspector__title">Zone &amp; Location Inspector</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted);" id="inspector-subtitle">
+                Select a hotspot on the map or a zone below to view complaints in that area.
+              </p>
+              <div id="heatmap-zone-list" style="display: flex; flex-direction: column; gap: 0.55rem;">
+                <!-- Populated by script.js -->
+              </div>
+              <div id="heatmap-selected-details" style="margin-top: 0.5rem;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Data Visualizations -->
+        <section class="analytics-grid" id="analytics-section">
+          <div class="chart-card">
+            <h3 class="chart-card__title">Complaint Trends Over Time</h3>
+            <p class="chart-card__sub">Daily complaint volume across the last 7 days</p>
+            <div id="chart-trends"></div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-card__title">Area-wise Complaint Distribution</h3>
+            <p class="chart-card__sub">Breakdown of complaints by city / geographical zone</p>
+            <div id="chart-areas"></div>
+          </div>
+        </section>
+
+        <!-- Grievance Management Queue -->
+        <section id="grievance-queue">
+          <div class="filter-bar">
+            <div class="filter-bar__search">
+              <span class="filter-bar__search-icon">🔍</span>
+              <input type="text" id="authority-search" placeholder="Search by Tracking ID, title, category, or location...">
+            </div>
+            <div class="filter-tabs">
+              <button type="button" class="filter-tab active" data-filter="all">All</button>
+              <button type="button" class="filter-tab" data-filter="pending">Pending</button>
+              <button type="button" class="filter-tab" data-filter="progress">Under Investigation</button>
+              <button type="button" class="filter-tab" data-filter="resolved">Resolved</button>
+              <button type="button" class="filter-tab" data-filter="rejected">Rejected</button>
+            </div>
+          </div>
+
+          <div class="report-list" id="report-list">
+            <!-- Populated by script.js -->
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__bottom" style="border-top: none; padding-top: 0;">
+          <span>© 2026 RAKSHAK — Administrative Intelligence &amp; Public Grievance Portal.</span>
+          <div style="display: flex; gap: 1.25rem;">
+            <a href="/" class="footer__link">Home</a>
+            <a href="/citizen.html" class="footer__link">Citizen Portal</a>
+            <a href="/report.html" class="footer__link">Track Complaint</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/js/script.js"></script>
+</body>
+</html>
