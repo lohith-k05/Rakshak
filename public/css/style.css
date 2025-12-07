@@ -1343,3 +1343,123 @@ main {
   position: absolute;
   top: 23px;
   left: 10%;
+  height: 3px;
+  background-color: var(--accent-teal);
+  z-index: 1;
+  transition: width 0.3s ease;
+  max-width: 80%;
+}
+
+.timeline__step {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1;
+  text-align: center;
+}
+
+.timeline__dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+.timeline__step.completed .timeline__dot {
+  background-color: var(--accent-teal);
+  border-color: var(--accent-teal);
+  color: #ffffff;
+}
+
+.timeline__step.active .timeline__dot {
+  background-color: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #ffffff;
+}
+
+.timeline__step.rejected .timeline__dot {
+  background-color: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+.timeline__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.recent-reports {
+  max-width: 960px;
+  margin: 2rem auto 0;
+}
+
+.recent-reports__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.recent-reports__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.recent-report-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.recent-report-item:hover {
+  border-color: var(--navy-700);
+  box-shadow: var(--shadow-sm);
+}
+
+.recent-report-item__id {
+  font-family: monospace;
+  font-weight: 700;
+  color: var(--navy-700);
+  font-size: 0.86rem;
+}
+
+.recent-report-item__title {
+  flex: 1;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.recent-report-item__meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Authority Login Overlay ---------- */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(11, 34, 66, 0.94);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
