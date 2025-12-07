@@ -1208,3 +1208,138 @@ main {
   background-color: var(--bg-surface);
   border: 1px solid var(--success-border);
   border-top: 4px solid var(--success);
+  border-radius: var(--radius-md);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.success-screen.visible {
+  display: block;
+}
+
+.success-screen__icon {
+  font-size: 2.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.success-screen__ticket {
+  display: inline-block;
+  margin: 0.75rem 0 1rem;
+  padding: 0.6rem 1.5rem;
+  background-color: var(--navy-50);
+  border: 1px solid var(--navy-200, #bfdbfe);
+  border-radius: var(--radius-sm);
+  font-family: monospace;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  letter-spacing: 0.08em;
+}
+
+.citizen-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ---------- Tracker & Complaint History Page ---------- */
+.tracker {
+  padding: 2.25rem 0 3.5rem;
+}
+
+.tracker__search-card {
+  max-width: 760px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.tracker__search-box {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.tracker__search-box input {
+  flex: 1;
+  padding: 0.72rem 1rem;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.tracker__search-box input:focus {
+  outline: none;
+  border-color: var(--navy-700);
+}
+
+.tracker__result {
+  display: none;
+  max-width: 860px;
+  margin: 0 auto 2.5rem;
+}
+
+.tracker__result.visible {
+  display: block;
+}
+
+.report-card__id {
+  font-family: monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy-700);
+  background-color: var(--navy-50);
+  display: inline-block;
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.4rem;
+}
+
+.report-card__detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.report-card__detail-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.report-card__detail-value {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  margin-top: 0.2rem;
+}
+
+/* Status Timeline */
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 23px;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  background-color: var(--border-light);
+  z-index: 0;
+}
+
+.timeline__progress {
+  position: absolute;
+  top: 23px;
+  left: 10%;
