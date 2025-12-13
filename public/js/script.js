@@ -833,3 +833,63 @@ function initAuthority() {
         renderAuthorityReports();
       });
     });
+
+    // Search
+    const searchInput = document.getElementById('authority-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        authorityState.searchQuery = e.target.value;
+        renderAuthorityReports();
+      });
+    }
+
+    // Heat map filters
+    const catSelect = document.getElementById('heatmap-filter-category');
+    const statSelect = document.getElementById('heatmap-filter-status');
+    const dateSelect = document.getElementById('heatmap-filter-date');
+    const areaSelect = document.getElementById('heatmap-filter-area');
+    const resetBtn = document.getElementById('reset-heatmap-filters');
+
+    if (catSelect) catSelect.addEventListener('change', (e) => { authorityState.mapCategory = e.target.value; renderAuthorityIntelligence(); });
+    if (statSelect) statSelect.addEventListener('change', (e) => { authorityState.mapStatus = e.target.value; renderAuthorityIntelligence(); });
+    if (dateSelect) dateSelect.addEventListener('change', (e) => { authorityState.mapDate = e.target.value; renderAuthorityIntelligence(); });
+    if (areaSelect) areaSelect.addEventListener('change', (e) => {
+      authorityState.mapArea = e.target.value;
+      authorityState.selectedArea = e.target.value === 'all' ? null : e.target.value;
+      renderAuthorityIntelligence();
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        authorityState.mapCategory = 'all';
+        authorityState.mapStatus = 'all';
+        authorityState.mapDate = 'all';
+        authorityState.mapArea = 'all';
+        authorityState.selectedArea = null;
+        if (catSelect) catSelect.value = 'all';
+        if (statSelect) statSelect.value = 'all';
+        if (dateSelect) dateSelect.value = 'all';
+        if (areaSelect) areaSelect.value = 'all';
+        renderAuthorityIntelligence();
+      });
+    }
+
+    // Export CSV
+    const exportBtn = document.getElementById('export-csv-btn');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', exportReportsCSV);
+    }
+
+    // Logout
+    const logoutBtn = document.getElementById('authority-logout-btn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        sessionStorage.removeItem(AUTH_KEY);
+        const overlay = document.getElementById('login-overlay');
+        if (overlay) overlay.classList.remove('hidden');
+        showToast('Logged out of Authority Dashboard.', 'success');
+      });
+    }
+  }
+
+  refreshAuthorityDashboard();
