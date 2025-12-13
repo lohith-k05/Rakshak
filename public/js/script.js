@@ -746,3 +746,90 @@ function initTracker() {
   searchInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') searchReport();
   });
+
+  document.querySelectorAll('[data-history-filter]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-history-filter]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      historyFilter = tab.dataset.historyFilter;
+      renderRecentReports(historyFilter);
+    });
+  });
+
+  renderRecentReports(historyFilter);
+}
+
+function renderRecentReports(filter = 'all') {
+  const list = document.getElementById('recent-reports-list');
+  if (!list) return;
+
+  let reports = getReports();
+  if (filter !== 'all') {
+    reports = reports.filter(r => r.status === filter);
+  }
+
+  if (reports.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state__icon">📭</div>
+        <h3 class="empty-state__title">No complaints found</h3>
+        <p class="empty-state__text">No complaints match this status filter.</p>
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = reports.map(r => `
+    <div class="recent-report-item" onclick="quickTrack('${r.id}')">
+      <span class="recent-report-item__id">${r.id}</span>
+      <div style="flex: 1; min-width: 180px;">
+        <div class="recent-report-item__title">${escapeHTML(r.title)}</div>
+        <div class="recent-report-item__meta">${escapeHTML(r.location)} • ${formatDateShort(r.createdAt)}</div>
+      </div>
+      <span class="badge ${getStatusBadgeClass(r.status)}">
+        <span class="badge__dot"></span>
+        ${getStatusLabel(r.status)}
+      </span>
+    </div>
+  `).join('');
+}
+
+function quickTrack(id) {
+  const searchInput = document.getElementById('tracker-search');
+  if (searchInput) {
+    searchInput.value = id;
+    const searchBtn = document.getElementById('tracker-search-btn');
+    if (searchBtn) searchBtn.click();
+  }
+}
+
+// ===== AUTHORITY DASHBOARD & GEOGRAPHICAL HEAT MAP =====
+let authorityInitialized = false;
+let leafletMap = null;
+let leafletLayerGroup = null;
+let authorityState = {
+  filterStatus: 'all',
+  searchQuery: '',
+  mapCategory: 'all',
+  mapStatus: 'all',
+  mapDate: 'all',
+  mapArea: 'all',
+  selectedArea: null
+};
+
+function initAuthority() {
+  const reportList = document.getElementById('report-list');
+  if (!reportList) return;
+
+  if (!authorityInitialized) {
+    authorityInitialized = true;
+
+    // Status filter tabs
+    document.querySelectorAll('.filter-tab[data-filter]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab[data-filter]').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        authorityState.filterStatus = tab.dataset.filter;
+        renderAuthorityReports();
+      });
+    });
