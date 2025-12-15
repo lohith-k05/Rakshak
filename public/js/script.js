@@ -893,3 +893,63 @@ function initAuthority() {
   }
 
   refreshAuthorityDashboard();
+}
+
+function refreshAuthorityDashboard() {
+  populateAreaDropdown();
+  renderAuthorityKPIs();
+  renderPriorityAlerts();
+  renderAuthorityIntelligence();
+  renderAuthorityReports();
+}
+
+function populateAreaDropdown() {
+  const areaSelect = document.getElementById('heatmap-filter-area');
+  if (!areaSelect) return;
+  const current = authorityState.mapArea;
+  const areas = Array.from(new Set(getReports().map(r => resolveGeoArea(r.location).area))).sort();
+  areaSelect.innerHTML = `<option value="all">All Monitored Areas</option>` +
+    areas.map(a => `<option value="${escapeHTML(a)}">${escapeHTML(a)}</option>`).join('');
+  areaSelect.value = areas.includes(current) ? current : 'all';
+}
+
+function renderAuthorityKPIs() {
+  const all = getReports();
+  const resolvedList = all.filter(r => r.status === 'resolved');
+
+  let avgText = '—';
+  if (resolvedList.length > 0) {
+    const totalHours = resolvedList.reduce((sum, r) => {
+      const diffMs = Math.max(0, new Date(r.updatedAt) - new Date(r.createdAt));
+      return sum + diffMs / 3600000;
+    }, 0);
+    const avgHours = totalHours / resolvedList.length;
+    avgText = avgHours >= 24 ? `${(avgHours / 24).toFixed(1)}d` : `${Math.round(avgHours)}h`;
+  }
+
+  const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setVal('stat-total', all.length);
+  setVal('stat-pending', all.filter(r => r.status === 'pending').length);
+  setVal('stat-progress', all.filter(r => r.status === 'progress').length);
+  setVal('stat-resolved', resolvedList.length);
+  setVal('stat-avg-time', avgText);
+}
+
+function renderPriorityAlerts() {
+  const strip = document.getElementById('priority-alerts-strip');
+  const list = document.getElementById('priority-alerts-list');
+  if (!strip || !list) return;
+
+  const urgent = getReports().filter(r =>
+    (r.severity === 'critical' || r.severity === 'high') &&
+    (r.status === 'pending' || r.status === 'progress')
+  );
+
+  if (urgent.length === 0) {
+    strip.style.display = 'none';
+    return;
+  }
+
+  strip.style.display = 'flex';
+  list.innerHTML = urgent.slice(0, 5).map(r => `
+    <button type="button" class="alert-pill" onclick="focusReportCard('${r.id}')">
