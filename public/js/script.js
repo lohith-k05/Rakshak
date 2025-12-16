@@ -953,3 +953,68 @@ function renderPriorityAlerts() {
   strip.style.display = 'flex';
   list.innerHTML = urgent.slice(0, 5).map(r => `
     <button type="button" class="alert-pill" onclick="focusReportCard('${r.id}')">
+      ${r.id} • ${escapeHTML(r.severity.toUpperCase())}: ${escapeHTML(r.title.slice(0, 32))}${r.title.length > 32 ? '…' : ''}
+    </button>
+  `).join('');
+}
+
+function focusReportCard(id) {
+  const searchInput = document.getElementById('authority-search');
+  if (searchInput) {
+    searchInput.value = id;
+    authorityState.searchQuery = id;
+    renderAuthorityReports();
+  }
+  const card = document.querySelector(`.report-card[data-id="${id}"]`);
+  if (card) {
+    card.classList.add('expanded');
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+function getFilteredIntelligenceReports() {
+  let reports = getReports();
+  const now = Date.now();
+
+  if (authorityState.mapCategory !== 'all') {
+    reports = reports.filter(r => r.type === authorityState.mapCategory);
+  }
+  if (authorityState.mapStatus !== 'all') {
+    reports = reports.filter(r => r.status === authorityState.mapStatus);
+  }
+  if (authorityState.mapDate !== 'all') {
+    const days = authorityState.mapDate === '24h' ? 1 : authorityState.mapDate === '7d' ? 7 : 30;
+    const cutoff = now - days * 86400000;
+    reports = reports.filter(r => new Date(r.createdAt).getTime() >= cutoff);
+  }
+  if (authorityState.mapArea !== 'all') {
+    reports = reports.filter(r => resolveGeoArea(r.location).area === authorityState.mapArea);
+  }
+
+  return reports;
+}
+
+function getIntensityMeta(score) {
+  if (score >= 5) return { color: '#dc2626', label: 'High Concentration', tier: 'high' };
+  if (score >= 3.5) return { color: '#ea580c', label: 'Medium-High Concentration', tier: 'medhigh' };
+  if (score >= 2) return { color: '#eab308', label: 'Moderate Concentration', tier: 'moderate' };
+  return { color: '#16a34a', label: 'Low Concentration', tier: 'low' };
+}
+
+function computeZoneClusters(reports) {
+  const severityWeight = { low: 1, medium: 2, high: 3, critical: 4 };
+  const map = new Map();
+
+  reports.forEach(r => {
+    const geo = resolveGeoArea(r.location);
+    if (!map.has(geo.area)) {
+      map.set(geo.area, {
+        area: geo.area,
+        lat: geo.lat,
+        lng: geo.lng,
+        reports: [],
+        score: 0
+      });
+    }
+    const entry = map.get(geo.area);
+    entry.reports.push(r);
