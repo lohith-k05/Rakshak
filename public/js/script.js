@@ -1018,3 +1018,47 @@ function computeZoneClusters(reports) {
     }
     const entry = map.get(geo.area);
     entry.reports.push(r);
+    entry.score += severityWeight[r.severity] || 1;
+  });
+
+  return Array.from(map.values()).sort((a, b) => b.score - a.score);
+}
+
+function renderAuthorityIntelligence() {
+  const reports = getFilteredIntelligenceReports();
+  const clusters = computeZoneClusters(reports);
+
+  renderHeatMap(clusters);
+  renderZoneInspector(clusters);
+  renderAnalyticsCharts(reports, clusters);
+}
+
+function renderHeatMap(clusters) {
+  const mapEl = document.getElementById('authority-heatmap');
+  if (!mapEl) return;
+
+  if (typeof window.L !== 'undefined') {
+    if (!leafletMap) {
+      leafletMap = L.map('authority-heatmap', { scrollWheelZoom: false }).setView([21.15, 78.0], 5);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 18
+      }).addTo(leafletMap);
+      leafletLayerGroup = L.layerGroup().addTo(leafletMap);
+    }
+
+    leafletLayerGroup.clearLayers();
+
+    clusters.forEach(cluster => {
+      const intensity = getIntensityMeta(cluster.score);
+      const radiusMeters = 35000 + cluster.reports.length * 18000;
+
+      // Outer heat halo
+      L.circle([cluster.lat, cluster.lng], {
+        radius: radiusMeters * 1.6,
+        color: intensity.color,
+        weight: 1,
+        opacity: 0.35,
+        fillColor: intensity.color,
+        fillOpacity: 0.22
+      }).addTo(leafletLayerGroup);
