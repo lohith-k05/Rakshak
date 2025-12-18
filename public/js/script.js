@@ -1123,3 +1123,63 @@ function renderFallbackGeoMap(container, clusters) {
         <text x="${pos.x}" y="${pos.y + 4}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">${c.reports.length}</text>
         <text x="${pos.x}" y="${pos.y - r - 6}" text-anchor="middle" fill="#0b2242" font-size="11" font-weight="700">${escapeHTML(c.area)}</text>
       </g>
+    `;
+  }).join('');
+
+  container.innerHTML = `
+    <svg viewBox="0 0 640 400" style="width:100%;height:400px;background:#e9eff6;display:block;">
+      <defs>
+        <pattern id="geoGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#d5dfec" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="640" height="400" fill="url(#geoGrid)"/>
+      <text x="16" y="24" fill="#475569" font-size="11" font-weight="600">Geographical Complaint Density Grid (Interactive Zone View)</text>
+      ${nodes || '<text x="320" y="200" text-anchor="middle" fill="#64748b" font-size="14">No complaints match selected filters</text>'}
+    </svg>
+  `;
+}
+
+window.selectMapZone = function(area) {
+  authorityState.selectedArea = area;
+  const reports = getFilteredIntelligenceReports();
+  const clusters = computeZoneClusters(reports);
+  renderZoneInspector(clusters);
+};
+
+function renderZoneInspector(clusters) {
+  const zoneList = document.getElementById('heatmap-zone-list');
+  const detailsEl = document.getElementById('heatmap-selected-details');
+  if (!zoneList || !detailsEl) return;
+
+  if (clusters.length === 0) {
+    zoneList.innerHTML = `<p style="font-size:0.84rem;color:var(--text-muted);">No locations match the current map filters.</p>`;
+    detailsEl.innerHTML = '';
+    return;
+  }
+
+  zoneList.innerHTML = clusters.map(c => {
+    const meta = getIntensityMeta(c.score);
+    const active = authorityState.selectedArea === c.area ? 'active' : '';
+    return `
+      <div class="zone-list-item ${active}" onclick="selectMapZone('${escapeHTML(c.area)}')">
+        <div class="zone-list-item__top">
+          <span>${escapeHTML(c.area)}</span>
+          <span style="color:${meta.color};font-size:0.78rem;">● ${c.reports.length} case${c.reports.length > 1 ? 's' : ''}</span>
+        </div>
+        <div class="zone-list-item__meta">${meta.label} • Priority Score: ${c.score}</div>
+      </div>
+    `;
+  }).join('');
+
+  const selected = clusters.find(c => c.area === authorityState.selectedArea) || clusters[0];
+  if (selected) {
+    detailsEl.innerHTML = `
+      <div style="border-top:1px solid var(--border-light);padding-top:0.75rem;">
+        <h4 style="font-size:0.85rem;color:var(--navy-900);margin-bottom:0.5rem;">
+          Complaints in ${escapeHTML(selected.area)} (${selected.reports.length})
+        </h4>
+        <div style="display:flex;flex-direction:column;gap:0.4rem;">
+          ${selected.reports.map(r => `
+            <div style="background:#fff;border:1px solid var(--border-light);border-radius:4px;padding:0.45rem 0.6rem;font-size:0.78rem;cursor:pointer;" onclick="focusReportCard('${r.id}')">
+              <div style="display:flex;justify-content:space-between;font-weight:700;">
