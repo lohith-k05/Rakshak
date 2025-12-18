@@ -1062,3 +1062,64 @@ function renderHeatMap(clusters) {
         fillColor: intensity.color,
         fillOpacity: 0.22
       }).addTo(leafletLayerGroup);
+
+      // Core hotspot marker
+      const core = L.circleMarker([cluster.lat, cluster.lng], {
+        radius: 10 + Math.min(cluster.reports.length * 3, 14),
+        color: '#ffffff',
+        weight: 2,
+        fillColor: intensity.color,
+        fillOpacity: 0.9
+      }).addTo(leafletLayerGroup);
+
+      core.bindTooltip(`${cluster.area} (${cluster.reports.length})`, {
+        permanent: true,
+        direction: 'top',
+        offset: [0, -8]
+      });
+
+      const pendingCount = cluster.reports.filter(r => r.status === 'pending').length;
+      core.bindPopup(`
+        <div style="font-family: Inter, sans-serif; min-width: 180px;">
+          <strong style="color:#0b2242;">${escapeHTML(cluster.area)}</strong><br>
+          <span style="font-size:12px;color:${intensity.color};font-weight:700;">${intensity.label}</span><br>
+          <span style="font-size:12px;">Complaints: <strong>${cluster.reports.length}</strong> (${pendingCount} pending)</span>
+        </div>
+      `);
+
+      core.on('click', () => {
+        authorityState.selectedArea = cluster.area;
+        renderZoneInspector(clusters);
+      });
+    });
+
+    if (clusters.length === 1) {
+      leafletMap.setView([clusters[0].lat, clusters[0].lng], 9);
+    } else if (clusters.length > 1) {
+      const bounds = L.latLngBounds(clusters.map(c => [c.lat, c.lng]));
+      leafletMap.fitBounds(bounds.pad(0.25));
+    }
+  } else {
+    // Offline / Fallback interactive SVG Geo-Map
+    renderFallbackGeoMap(mapEl, clusters);
+  }
+}
+
+function renderFallbackGeoMap(container, clusters) {
+  const minLat = 8, maxLat = 34, minLng = 68, maxLng = 92;
+  const project = (lat, lng) => ({
+    x: ((lng - minLng) / (maxLng - minLng)) * 560 + 40,
+    y: 360 - ((lat - minLat) / (maxLat - minLat)) * 320
+  });
+
+  const nodes = clusters.map(c => {
+    const pos = project(c.lat, c.lng);
+    const meta = getIntensityMeta(c.score);
+    const r = 14 + Math.min(c.reports.length * 4, 18);
+    return `
+      <g class="svg-hotspot" style="cursor:pointer;" onclick="selectMapZone('${escapeHTML(c.area)}')">
+        <circle cx="${pos.x}" cy="${pos.y}" r="${r * 1.9}" fill="${meta.color}" opacity="0.22"></circle>
+        <circle cx="${pos.x}" cy="${pos.y}" r="${r}" fill="${meta.color}" stroke="#ffffff" stroke-width="2" opacity="0.9"></circle>
+        <text x="${pos.x}" y="${pos.y + 4}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">${c.reports.length}</text>
+        <text x="${pos.x}" y="${pos.y - r - 6}" text-anchor="middle" fill="#0b2242" font-size="11" font-weight="700">${escapeHTML(c.area)}</text>
+      </g>
