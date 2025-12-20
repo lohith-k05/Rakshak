@@ -1283,3 +1283,162 @@ function renderAuthorityReports() {
 
   reportList.innerHTML = reports.map(report => `
     <div class="report-card" data-id="${report.id}" onclick="toggleReportCard(this)">
+      <div class="report-card__header">
+        <div>
+          <div class="report-card__id">${report.id}</div>
+          <div class="report-card__title">${escapeHTML(report.title)}</div>
+        </div>
+        <div class="report-card__badges">
+          <span class="badge ${getStatusBadgeClass(report.status)}">
+            <span class="badge__dot"></span>
+            ${getStatusLabel(report.status)}
+          </span>
+          <span class="badge ${getSeverityBadgeClass(report.severity)}">${escapeHTML(report.severity)}</span>
+        </div>
+      </div>
+      <div class="report-card__body">${escapeHTML(report.description)}</div>
+      <div class="report-card__meta">
+        <span class="report-card__meta-item">📍 ${escapeHTML(report.location)}</span>
+        <span class="report-card__meta-item">🕒 ${formatDate(report.createdAt)}</span>
+        <span class="report-card__meta-item">${getTypeLabel(report.type)}</span>
+      </div>
+      <div class="report-card__details">
+        <div class="report-card__detail-grid">
+          <div class="report-card__detail-item">
+            <div class="report-card__detail-label">Citizen Email</div>
+            <div class="report-card__detail-value">${escapeHTML(report.contact)}</div>
+          </div>
+          <div class="report-card__detail-item">
+            <div class="report-card__detail-label">Phone</div>
+            <div class="report-card__detail-value">${escapeHTML(report.phone || 'Not provided')}</div>
+          </div>
+          <div class="report-card__detail-item">
+            <div class="report-card__detail-label">Submitted</div>
+            <div class="report-card__detail-value">${formatDate(report.createdAt)}</div>
+          </div>
+          <div class="report-card__detail-item">
+            <div class="report-card__detail-label">Last Updated</div>
+            <div class="report-card__detail-value">${formatDate(report.updatedAt)}</div>
+          </div>
+        </div>
+        <div class="report-card__actions">
+          <select class="form-select" onchange="handleStatusChange('${report.id}', this.value)" onclick="event.stopPropagation()">
+            <option value="pending" ${report.status === 'pending' ? 'selected' : ''}>Pending</option>
+            <option value="progress" ${report.status === 'progress' ? 'selected' : ''}>Under Review / In Progress</option>
+            <option value="resolved" ${report.status === 'resolved' ? 'selected' : ''}>Resolved</option>
+            <option value="rejected" ${report.status === 'rejected' ? 'selected' : ''}>Rejected</option>
+          </select>
+          <button type="button" class="btn btn--sm btn--primary" onclick="event.stopPropagation(); saveNotes('${report.id}')">Save Notes</button>
+        </div>
+        <div class="report-card__notes">
+          <label class="form-label" for="notes-${report.id}">Official Investigation Notes</label>
+          <textarea class="form-textarea" id="notes-${report.id}" placeholder="Enter official investigation remarks or action taken..." onclick="event.stopPropagation()">${escapeHTML(report.notes || '')}</textarea>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleReportCard(card) {
+  card.classList.toggle('expanded');
+}
+
+function handleStatusChange(id, status) {
+  updateReportStatus(id, status);
+  showToast(`Complaint ${id} updated to "${getStatusLabel(status)}"`, 'success');
+  refreshAuthorityDashboard();
+}
+
+function saveNotes(id) {
+  const textarea = document.getElementById(`notes-${id}`);
+  if (textarea) {
+    updateReportStatus(id, undefined, textarea.value);
+    showToast('Official notes saved successfully.', 'success');
+    refreshAuthorityDashboard();
+  }
+}
+
+function exportReportsCSV() {
+  const reports = getReports();
+  const headers = ['ID', 'Category', 'Title', 'Severity', 'Status', 'Location', 'CreatedAt', 'UpdatedAt', 'Notes'];
+  const rows = reports.map(r => [
+    r.id, r.type, r.title, r.severity, getStatusLabel(r.status), r.location, r.createdAt, r.updatedAt, r.notes || ''
+  ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+
+  const csv = [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `rakshak-grievances-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('CSV report exported.', 'success');
+}
+
+// ===== AUTHORITY LOGIN =====
+function initAuthorityLogin() {
+  const overlay = document.getElementById('login-overlay');
+  const loginBtn = document.getElementById('login-btn');
+  const usernameInput = document.getElementById('login-username');
+  const passwordInput = document.getElementById('login-password');
+  const errorMsg = document.getElementById('login-error');
+
+  if (!overlay) return;
+
+  if (isAuthorityLoggedIn()) {
+    overlay.classList.add('hidden');
+    initAuthority();
+    return;
+  }
+
+  function attemptLogin() {
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value;
+
+    if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+      sessionStorage.setItem(AUTH_KEY, 'true');
+      overlay.classList.add('hidden');
+      initAuthority();
+      showToast('Welcome, Officer. Authority Dashboard unlocked.', 'success');
+    } else {
+      errorMsg.classList.add('visible');
+      passwordInput.value = '';
+      passwordInput.focus();
+      const card = overlay.querySelector('.login-card');
+      card.style.animation = 'none';
+      card.offsetHeight;
+      card.style.animation = 'shake 0.4s ease';
+    }
+  }
+
+  loginBtn.addEventListener('click', attemptLogin);
+  [usernameInput, passwordInput].forEach(input => {
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') attemptLogin();
+      errorMsg.classList.remove('visible');
+    });
+  });
+}
+
+// ===== INITIALIZATION =====
+document.addEventListener('DOMContentLoaded', () => {
+  seedData();
+  initNav();
+
+  const page = document.body.dataset.page;
+  switch (page) {
+    case 'home':
+      initLanding();
+      break;
+    case 'citizen':
+      initCitizenForm();
+      break;
+    case 'authority':
+      initAuthorityLogin();
+      break;
+    case 'tracker':
+      initTracker();
+      break;
+  }
+});
