@@ -1183,3 +1183,103 @@ function renderZoneInspector(clusters) {
           ${selected.reports.map(r => `
             <div style="background:#fff;border:1px solid var(--border-light);border-radius:4px;padding:0.45rem 0.6rem;font-size:0.78rem;cursor:pointer;" onclick="focusReportCard('${r.id}')">
               <div style="display:flex;justify-content:space-between;font-weight:700;">
+                <span>${r.id}</span>
+                <span class="badge ${getStatusBadgeClass(r.status)}" style="padding:0.1rem 0.4rem;font-size:0.7rem;">${getStatusLabel(r.status)}</span>
+              </div>
+              <div style="color:var(--text-secondary);margin-top:0.15rem;">${escapeHTML(r.title)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+}
+
+function renderAnalyticsCharts(reports, clusters) {
+  // 1. Trends over last 7 days
+  const trendsEl = document.getElementById('chart-trends');
+  if (trendsEl) {
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(Date.now() - i * 86400000);
+      const key = d.toISOString().slice(0, 10);
+      const label = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      const count = reports.filter(r => (r.createdAt || '').slice(0, 10) === key).length;
+      days.push({ label, count });
+    }
+    const maxCount = Math.max(...days.map(d => d.count), 1);
+
+    trendsEl.innerHTML = `
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:0.5rem;height:150px;padding-top:1rem;border-bottom:1px solid var(--border-light);">
+        ${days.map(d => {
+          const h = Math.max(8, Math.round((d.count / maxCount) * 110));
+          return `
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0.35rem;">
+              <span style="font-size:0.75rem;font-weight:700;color:var(--navy-900);">${d.count}</span>
+              <div style="width:100%;max-width:34px;height:${h}px;background:var(--navy-700);border-radius:4px 4px 0 0;"></div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:0.5rem;margin-top:0.45rem;">
+        ${days.map(d => `<span style="flex:1;text-align:center;font-size:0.72rem;color:var(--text-muted);">${d.label}</span>`).join('')}
+      </div>
+    `;
+  }
+
+  // 2. Area-wise distribution
+  const areasEl = document.getElementById('chart-areas');
+  if (areasEl) {
+    if (clusters.length === 0) {
+      areasEl.innerHTML = `<p style="font-size:0.86rem;color:var(--text-muted);">No area data for selected filters.</p>`;
+    } else {
+      const maxArea = Math.max(...clusters.map(c => c.reports.length), 1);
+      areasEl.innerHTML = clusters.slice(0, 6).map(c => {
+        const pct = Math.round((c.reports.length / maxArea) * 100);
+        return `
+          <div class="bar-row">
+            <span class="bar-row__label" title="${escapeHTML(c.area)}">${escapeHTML(c.area)}</span>
+            <div class="bar-row__track">
+              <div class="bar-row__fill" style="width:${pct}%;"></div>
+            </div>
+            <span class="bar-row__val">${c.reports.length}</span>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+}
+
+function renderAuthorityReports() {
+  const reportList = document.getElementById('report-list');
+  if (!reportList) return;
+
+  let reports = getReports();
+
+  if (authorityState.filterStatus !== 'all') {
+    reports = reports.filter(r => r.status === authorityState.filterStatus);
+  }
+
+  if (authorityState.searchQuery) {
+    const q = authorityState.searchQuery.toLowerCase();
+    reports = reports.filter(r =>
+      r.id.toLowerCase().includes(q) ||
+      r.title.toLowerCase().includes(q) ||
+      r.type.toLowerCase().includes(q) ||
+      r.location.toLowerCase().includes(q)
+    );
+  }
+
+  if (reports.length === 0) {
+    reportList.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state__icon">📭</div>
+        <h3 class="empty-state__title">No complaints found</h3>
+        <p class="empty-state__text">There are no complaints matching your current filters.</p>
+      </div>
+    `;
+    return;
+  }
+
+  reportList.innerHTML = reports.map(report => `
+    <div class="report-card" data-id="${report.id}" onclick="toggleReportCard(this)">
